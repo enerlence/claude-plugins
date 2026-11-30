@@ -1,7 +1,7 @@
 {
   "name": "suntropy-connect-monitoring",
   "version": "1.0.0",
-  "description": "Ask your AI assistant about your solar PV plants: live status, energy, devices, alarms, production health and sales opportunities, read from 11 inverter brands at once (Huawei, Sungrow, GoodWe, Deye, Solis, Enphase, Growatt, Fronius, SolarEdge, Riello, GreenHeiss). Read-only on the plants; OAuth sign-in.",
+  "description": "Ask your AI assistant about your solar PV plants: live status, energy, devices, alarms, production health and sales opportunities, read from 13 inverter brands at once (Huawei, Sungrow, GoodWe, Deye, Solis, Enphase, Growatt, Fronius, SolarEdge, Riello, GreenHeiss, Fox ESS, Ingeteam). Read-only on the plants; OAuth sign-in.",
   "mcpServers": {
     "suntropy-connect-monitoring": {
       "httpUrl": "https://connect-gateway.suntropy.ai/monitoring/mcp"
