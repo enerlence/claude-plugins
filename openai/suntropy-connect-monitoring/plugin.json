@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "suntropy-connect-monitoring",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Solar PV plant monitoring for installers and O&M teams: status, energy and alarms from 11 inverter brands, plus production health analysis.",
   "author": {
     "name": "Suntropy",
@@ -104,7 +104,7 @@
         }
       },
       "publication": {
-        "release_notes": "Initial release: plants, energy, devices and alarms from 11 inverter brands, alarm triage and production health analysis."
+        "release_notes": "Initial release: plants, energy, devices and alarms from 11 inverter brands, alarm triage and production health analysis. Since 1.0.2: more accurate tool annotations (tools that replace or delete alarm silences are marked as destructive, tools that can email a plant owner as open-world) and clearer server instructions."
       }
     }
   }
