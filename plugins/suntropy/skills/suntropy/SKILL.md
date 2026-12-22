@@ -1,6 +1,6 @@
 ---
 name: suntropy
-description: Use when the user wants to work with their Suntropy account - create or look up a solar (PV) study, estimate an installation for a customer, add a battery to a study, generate the PDF proposal, search the device catalogue, or manage panels, inverters, batteries, kits, study states or projects - and the Suntropy API tools are available (search_api, describe_operation, call_api_read, call_api_write, call_api_delete). Not for live monitoring of existing plants, which is Suntropy Connect Monitoring.
+description: Use when the user wants to work with their Suntropy account - create or look up a solar (PV) study, estimate an installation for a customer, add a battery to a study, generate the PDF proposal, search the device catalogue, or manage panels, inverters, batteries, kits, study states or projects - and the Suntropy API tools are available (search_api, describe_operation, call_api_read, call_api_query, call_api_write, call_api_delete). Not for live monitoring of existing plants, which is Suntropy Connect Monitoring.
 ---
 
 # Suntropy
@@ -13,8 +13,9 @@ The `suntropy` MCP server gives access to the public API (v2) of the user's Sunt
 |---|---|
 | `search_api` | Find an operation: `METHOD /v2/path — summary [permission]`. Search in English (`create kit`, `pdf`), or filter by `scope` (`inventory`, `studies:read`). Free. |
 | `describe_operation` | Parameters, body and response of one operation, and which tool calls it. Large schemas come collapsed: open a branch with `part` and `schema_path`. Free. |
-| `call_api_read` | Operations with a `:read` permission, including searches by `POST`. |
-| `call_api_write` ✎ | Operations that create, change or calculate something. |
+| `call_api_read` | `GET` operations: lists, details, reference data and files. |
+| `call_api_query` | Searches and reports by `POST` with a `:read` permission: `…/search`, `…/projection`, analytics. |
+| `call_api_write` ✎ | Operations that create, change, send or calculate something. |
 | `call_api_delete` ✎ | `DELETE` and `batch-delete`. |
 
 ## Search → describe → call
@@ -22,6 +23,8 @@ The `suntropy` MCP server gives access to the public API (v2) of the user's Sunt
 1. **Search** the operation, unless one of the files below already names it.
 2. **Describe** it before the first call in the conversation. The contract is the source of truth: if it differs from these files, the contract wins.
 3. **Call** it with a concrete path (`/v2/studies/solar/6b0f…`), `query` as an object and `body` as JSON.
+
+`describe_operation` says in `tool` which one calls the operation. If `call_api_query` is not in the list of tools, the connection still has the previous list: `call_api_read` makes those searches too.
 
 Pick the file that fits the task:
 
@@ -49,7 +52,7 @@ Responses over about 100 KB, and every file, come back as `download_url` with a 
 
 - **Say what will be created or changed, with its key values, and get the user's agreement** when they have not already given it. Everything is signed with the name of the person who connected Claude.
 - **Deletions cannot be undone.** Read the item first, show its name and id, and confirm that exact list with the user. Kits can be archived instead, and devices deactivated with `active: false`.
-- **Some operations reach other people**: saving an estimate with `email`, notifications, automations, LeadGen campaigns and calls to HubSpot or Odoo. Confirm the recipient and the content first.
+- **Some operations reach other people**: saving an estimate with `email`, notifications, automations, LeadGen campaigns, calls to HubSpot or Odoo, and exporting studies, which may arrive by email instead of as a file. Confirm the recipient and the content first.
 - **After a timeout in a write, look for the result before repeating it.** The API has no idempotency key: a repeated `POST` creates a second item.
 - `POST` creates and never updates; `PATCH` changes only the fields sent; `PUT` replaces.
 

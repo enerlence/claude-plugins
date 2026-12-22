@@ -43,7 +43,7 @@ With `"save": "false"` nothing is stored and nobody is notified, but the figures
 ## Finding a study
 
 - `GET /v2/studies/solar`: newest first, with `name`, `clientName`, `state`, `from`, `to` and `limit`.
-- `POST /v2/studies/solar/search`: more filters in the body, such as `email`, `cups`, `phoneNumber`, `clientTaxId`, or `peakPower: { "value": 10, "operator": "greater" }`. `limit` and `offset` go in the query. The answer is `[studies, matches, total]`.
+- `POST /v2/studies/solar/search` (`call_api_query`): more filters in the body, such as `email`, `cups`, `phoneNumber`, `clientTaxId`, or `peakPower: { "value": 10, "operator": "greater" }`. `limit` and `offset` go in the query. The answer is `[studies, matches, total]`.
 
 **A study has two ids.** `solarStudyId` (24 hexadecimal characters) is the one in `/v2/studies/solar/{id}` and in the PDF. `idSolarStudyMetadata` (a number, called `solarStudyMetadataId` in estimates) is the one in `/v2/study-metadata/{id}`.
 
@@ -52,7 +52,7 @@ With `"save": "false"` nothing is stored and nobody is notified, but the figures
 From lightest to heaviest:
 
 1. **The list or search row** already has `peakPower`, `panelNumber`, `anualProduction`, `anualConsumption`, `totalCost`, `sellingPrice`, `atrTariff` and `currentState`. `GET /v2/studies/solar/{id}/metadata` gives them for one study.
-2. **Specific figures**: `POST /v2/studies/solar/{id}/projection` (a read), query `{ "mergeProjectionWithSolarStudy": "false" }`, body with the formulas:
+2. **Specific figures**: `POST /v2/studies/solar/{id}/projection` (`call_api_query`), query `{ "mergeProjectionWithSolarStudy": "false" }`, body with the formulas:
 
 ```json
 [

@@ -4,7 +4,7 @@ Panels, inverters, batteries and kits belong to the account. The **catalogue** i
 
 ## Looking at the inventory
 
-`GET /v2/inventory/panels`, `/inverters`, `/batteries` and `/kits` take `name`, `active: "true"`, `limit` (up to 100) and `offset`. `POST /v2/inventory/{resource}/search` (a read) accepts more fields in the body.
+`GET /v2/inventory/panels`, `/inverters`, `/batteries` and `/kits` take `name`, `active: "true"`, `limit` (up to 100) and `offset`. `POST /v2/inventory/{resource}/search` (`call_api_query`) accepts more fields in the body.
 
 Ids by type: `solarPanelId`, `idInverter`, `batteryId`, `idSolarKit`.
 

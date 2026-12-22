@@ -31,7 +31,7 @@ In Claude Code:
 
 ## What it can change
 
-The server separates reading, writing and deleting into different tools, so Claude can ask for your confirmation on each kind. Depending on the permissions you grant, it can create and change studies, inventory, templates, projects, settings, campaigns and automations of your account. Deleted items cannot be recovered. Saving an estimate also creates a lead, which can start your automations and notify your team; the customer is emailed only if their address is passed as the recipient.
+The server separates reading, searching, writing and deleting into different tools, so Claude can ask for your confirmation on each kind. Depending on the permissions you grant, it can create and change studies, inventory, templates, projects, settings, campaigns and automations of your account. Deleted items cannot be recovered. Saving an estimate also creates a lead, which can start your automations and notify your team; the customer is emailed only if their address is passed as the recipient.
 
 ## Data and network
 

@@ -2,7 +2,7 @@
 
 ## Customers
 
-The API has no separate customer record: the customer's data are in each study (`clientDetails`). To see everything about one person or company, search their studies with `POST /v2/studies/solar/search` (a read):
+The API has no separate customer record: the customer's data are in each study (`clientDetails`). To see everything about one person or company, search their studies with `POST /v2/studies/solar/search` (`call_api_query`):
 
 ```json
 { "clientName": "García" }
