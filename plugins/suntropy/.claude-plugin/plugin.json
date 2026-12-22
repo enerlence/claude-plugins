@@ -1,0 +1,19 @@
+{
+  "name": "suntropy",
+  "displayName": "Suntropy",
+  "version": "1.0.0",
+  "description": "Work with your Suntropy account from Claude: create solar studies with your own kits, add batteries, generate the customer's PDF proposal with your templates, and manage your inventory of panels, inverters, batteries and kits.",
+  "author": {
+    "name": "Suntropy",
+    "email": "hola@suntropy.ai",
+    "url": "https://suntropy.ai"
+  },
+  "homepage": "https://suntropy.ai",
+  "repository": "https://github.com/enerlence/claude-plugins",
+  "license": "MIT",
+  "keywords": ["solar", "photovoltaic", "solar-design", "proposal", "quote", "battery", "inventory", "installer", "energy", "self-consumption"],
+  "privacyPolicyUrl": "https://suntropy.ai/politica-privacidad/",
+  "documentationUrl": "https://docs.suntropy.ai",
+  "supportUrl": "mailto:hola@suntropy.ai",
+  "icon": ".claude-plugin/icon.png"
+}

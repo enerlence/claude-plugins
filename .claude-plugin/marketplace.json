@@ -8,6 +8,12 @@
       "source": "./plugins/suntropy-connect-monitoring",
       "description": "Read your PV plants from every connected inverter-monitoring platform (Huawei, Sungrow, GoodWe, Deye, Solis, Enphase, Growatt, Fronius and more): status, energy, devices and alarms.",
       "category": "productivity"
+    },
+    {
+      "name": "suntropy",
+      "source": "./plugins/suntropy",
+      "description": "Work with your Suntropy account: solar studies with your own kits, batteries, PDF proposals with your templates, and your inventory of panels, inverters, batteries and kits.",
+      "category": "productivity"
     }
   ]
 }
