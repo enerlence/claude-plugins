@@ -56,13 +56,16 @@ From lightest to heaviest:
 
 ```json
 [
-  { "label": "annualSaving", "property": "&{ANNUAL_ECONOMIC_SAVING}" },
-  { "label": "savingPercentage", "property": "&{ANNUAL_ECONOMIC_SAVING_PERCENTAGE}" },
+  { "label": "annualSaving", "property": "&{SAVING_SELLING_EXCESSES}" },
+  { "label": "annualSavingWithBattery", "property": "&{SAVING_SELLING_EXCESSES_BATTERIES}" },
   { "label": "consumption", "property": "&{TOTAL_CONSUMPTION}" }
 ]
 ```
 
-   Find other formulas with `GET /v2/templates/catalog/formulas`, `kind: "function"` and `search` (labels are in Spanish: `ahorro`, `producción`, `amortización`). Only `&{…}` formulas are returned here; `${…}` parameters are left out. Numbers come as Spanish text: `"4.250,15"` is 4,250.15.
+   - `SAVING_SELLING_EXCESSES` is the yearly saving in euros, payment for surplus energy included. In a study with a battery, the figure to give is `SAVING_SELLING_EXCESSES_BATTERIES`; without one it is `"-"`.
+   - `ANNUAL_ECONOMIC_SAVING` does not work here: it only exists in PDF templates, and this operation answers `"-"`. `ANNUAL_ECONOMIC_SAVING_PERCENTAGE` does work, but it leaves surplus energy out, so it does not match the euros above.
+
+   Find other formulas with `GET /v2/templates/catalog/formulas`, `kind: "function"` and `search` (labels are in Spanish: `ahorro`, `producción`, `amortización`). Only `&{…}` formulas are returned here; `${…}` parameters are left out. Numbers come as Spanish text: `"4.250,15"` is 4,250.15. The catalogue is the one of the templates and many of its formulas are not available here: `"-"` means there is no value, not zero.
 3. **The battery**: `GET /v2/studies/solar/{id}/batteries`.
 4. **The whole document**: `GET /v2/studies/solar/{id}`, always as a download link.
 
